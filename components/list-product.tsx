@@ -22,7 +22,7 @@ export default function ListProduct({
       <div className="relative w-28 h-28 flex-shrink:0 rounded-md overflow-hidden">
         <Image
           fill
-          src={photo}
+          src={`${photo}/avatar`}
           alt={title}
           className="object-cover"
           unoptimized

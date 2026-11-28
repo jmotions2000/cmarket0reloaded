@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       {
         hostname: "avatars.githubusercontent.com",
       },
+      { hostname: "imagedelivery.net" },
     ],
   },
   allowedDevOrigins: ["1.230.230.201"],
