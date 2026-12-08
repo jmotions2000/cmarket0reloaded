@@ -53,7 +53,7 @@ export interface ActionState {
   phone?: string;
   error?: {
     formErrors: string[];
-    fieldErrors: { [key: string]: string[] | undefined };
+    // fieldErrors: { [key: string]: string[] | undefined };
   };
 }
 
@@ -153,7 +153,7 @@ export async function smsLogin(prevState: ActionState, formData: FormData) {
             phone: currentPhone,
             error: {
               formErrors: ["인증번호가 올바르지 않거나 만료되었습니다."],
-              fieldErrors: {},
+              // fieldErrors: {},
             },
           };
         }

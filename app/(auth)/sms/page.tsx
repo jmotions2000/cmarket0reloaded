@@ -3,9 +3,9 @@
 import Button from "@/components/button";
 import Input from "@/components/input";
 import { useActionState } from "react";
-import { smsLogin } from "./actions";
+import { ActionState, smsLogin } from "./actions";
 
-const initialState = {
+const initialState: ActionState = {
   token: false,
   error: undefined,
 };
