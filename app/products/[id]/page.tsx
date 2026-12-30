@@ -2,8 +2,7 @@ import db from "@/lib/db";
 import { formatToWon } from "@/lib/utils";
 import { UserIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import DeleteProductButton from "@/components/delete-product-button";
 import { unstable_cache as nextCache, revalidateTag } from "next/cache";
 import EditProductButton from "@/components/edit-product-button";
@@ -82,6 +81,28 @@ export default async function ProductDetail({
     "use server";
     revalidateTag("product-title", "max");
   };
+  const createChatRoom = async () => {
+    "use server";
+    const session = await getSession();
+    const room = await db.chatRoom.create({
+      data: {
+        users: {
+          connect: [
+            {
+              id: product.userId,
+            },
+            {
+              id: session.id,
+            },
+          ],
+        },
+      },
+      select: {
+        id: true,
+      },
+    });
+    redirect(`/chats/${room.id}`);
+  };
   return (
     <div>
       <div className="relative aspect-square">
@@ -129,11 +150,11 @@ export default async function ProductDetail({
             </form>
           </div>
         ) : null}
-        <Link
-          className="bg-orange-500 px-5 py-2.5 rounded-md text-white font-semibold"
-          href={``}>
-          채팅하기
-        </Link>
+        <form action={createChatRoom}>
+          <button className="bg-orange-500 px-5 py-2.5 rounded-md text-white font-semibold">
+            채팅하기
+          </button>
+        </form>
       </div>
     </div>
   );

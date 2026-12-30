@@ -8,21 +8,24 @@ generator client {
 }
 
 model User {
-  id         Int        @id @default(autoincrement())
-  username   String     @unique
-  email      String?    @unique
-  password   String?
-  phone      String?    @unique
-  github_id  String?    @unique
-  avatar     String?
-  nickname   String?
-  created_at DateTime   @default(now())
-  updated_at DateTime   @updatedAt
-  tokens     SMSToken[]
-  products   Product[]
-  posts      Post[]
-  comments   Comment[]
-  likes      Like[]
+  id              Int              @id @default(autoincrement())
+  username        String           @unique
+  email           String?          @unique
+  password        String?
+  phone           String?          @unique
+  github_id       String?          @unique
+  avatar          String?
+  nickname        String?
+  created_at      DateTime         @default(now())
+  updated_at      DateTime         @updatedAt
+  tokens          SMSToken[]
+  products        Product[]
+  posts           Post[]
+  comments        Comment[]
+  likes           Like[]
+  cha_rooms       ChatRoom[]
+  messages        Message[]
+  chatRoomMembers ChatRoomMember[]
 }
 
 model SMSToken {
@@ -85,4 +88,37 @@ model Like {
   postId Int
 
   @@id(name: "id", [userId, postId])
+}
+
+model ChatRoom {
+  id         String           @id @default(cuid())
+  users      User[]
+  members    ChatRoomMember[]
+  created_at DateTime         @default(now())
+  updated_at DateTime         @updatedAt
+  messages   Message[]
+}
+
+model ChatRoomMember {
+  id         Int       @id @default(autoincrement())
+  chatRoom   ChatRoom  @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
+  chatRoomId String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     Int
+  lastReadAt DateTime?
+  leftAt     DateTime?
+
+  @@unique([chatRoomId, userId])
+}
+
+model Message {
+  id         Int      @id @default(autoincrement())
+  payload    String
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  room       ChatRoom @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chatRoomId String
+  userId     Int
 }
